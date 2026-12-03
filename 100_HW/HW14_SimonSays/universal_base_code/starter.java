@@ -24,23 +24,53 @@ class starter {
         */
 
         //  Given the Colors class, use the following method calls to help this program.
-        Colors.print("Test 1");         // This prints out the value given without a new line   
-        Colors.println("Test 2");       // This prints out the value given then a new line
-        Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
-        Colors.println("Test 4", "BRIGHT_Red");     // 2 String parameters: Value, Color of text WITH a new line after
-        Colors.print("Test 5", "BRIGHT_Red", "BG_Blue");         // 3 String parameters: Value, Color of text, Color of background
-        Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
+        // Colors.print("Test 1");         // This prints out the value given without a new line   
+        // Colors.println("Test 2");       // This prints out the value given then a new line
+        // Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
+        // Colors.println("Test 4", "BRIGHT_Red");     // 2 String parameters: Value, Color of text WITH a new line after
+        // Colors.print("Test 5", "BRIGHT_Red", "BG_Blue");         // 3 String parameters: Value, Color of text, Color of background
+        // Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
         // Notice: for the colors, you must concatenate "BRIGHT_" or "BG_" to the input parameter to get the bright or background versions of the colors.
 
         // Feel free to comment out the test code above when you start your assignment
-
+int r=1;
+            boolean lost=false;
         if(diff == 1){
+            
+            while (lost==false){
+                String[]words=new String [r];
+                for (int i=0;i<r;i++){
+                    words[i]=getColor();
+                }
+                System.out.println("Memorize the phrase above!");
+                printArray(words);
+                delay(5);
+                System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+                System.out.println("Please enter the words that you saw on separate lines!");
+                for(int i=0;i<r;i++){
+                    String txt=sc.nextLine();
+                    if(!txt.equalsIgnoreCase(words[i])){
+                        lost=true;
+                    }
+                }
+                if(lost){
+                    System.out.println("You got it wrong! Try again!\nWORDS ");
+                    printArray(words);
+                }
+                else{
+                    System.out.println("You got it! On to the next level.");
+                    r++;
+                }
+
+            }
             /*
                 Difficulty level 1:
                     The user will receive a series of colors as words (ex. "Red", "Blue", "Green", etc.)
                     The user must type in the colors in the correct order
-
+         
+      
                 1. The game should repeat until the player loses
+               
                 2. Each round, a new set of words is generated. The game starts at 1 word and adds one more word each round.
                     - All words should be randomly chosen and stored to be checked later
                     - Print each word when generated for the user to start to memorize
@@ -60,6 +90,54 @@ class starter {
 
         }
         else if(diff == 2){
+            
+             while (lost==false){
+                String[]words=new String [r];
+                String []colors=new String [r];
+                for (int i=0;i<r;i++){
+                    words[i]=getColor();
+                    colors[i]=getColor();
+                }
+                System.out.println("Memorize the phrase above!");
+                int or=(int)(Math.random()*2);
+                for(int i=0;i<r;i++){
+                    Colors.println(words[i]+" ",colors[i]);
+                }
+                delay(5);
+                System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+                if(or==0){
+                for(int i=0;i<r;i++){
+                     System.out.println("Please enter the WORDS that you saw on separate lines!");
+                    String txt=sc.nextLine();
+                    if(!txt.equalsIgnoreCase(words[i])){
+                        lost=true;
+                    }
+                }
+                }
+                if(or==1){
+                     System.out.println("Please enter the TEXT COLORS that you saw on separate lines!");
+                    for(int i=0;i<r;i++){
+                    String coer=sc.nextLine();
+                    if(!coer.equalsIgnoreCase(colors[i])){
+                        lost=true;
+                    }
+                }
+                }
+                if(lost){
+                    System.out.println("You got it wrong! Try again!\nWORDS AND COLORS ");
+                    if(or==0){
+                    printArray(words);
+                    }
+                    else{
+                        printArray(colors);
+                    }
+                }
+                else{
+                    System.out.println("You got it! On to the next level.");
+                    r++;
+                }
+
+            }
             /*
                 Difficulty level 2:
                     This should act the same as difficulty level 1 with the following changes:
@@ -72,6 +150,64 @@ class starter {
 
         }
         else if(diff == 3){
+            while (lost==false){
+                String[]words=new String [r];
+                String []colors=new String [r];
+                String[]back=new String[r];
+                for (int i=0;i<r;i++){
+                    words[i]=getColor();
+                    colors[i]=getColor();
+                    back[i]=getColor();
+                }
+                for(int i=0;i<r;i++){
+                    Colors.println(words[i]+" ",colors[i],back[i]);
+                }
+                System.out.println("Memorize the phrase above!");
+                int or=(int)(Math.random()*3);
+                
+                delay(5);
+                System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+               
+                if(or==0){
+                     System.out.println("Please enter the WORDS that you saw on separate lines!");
+                for(int i=0;i<r;i++){
+                    String txt=sc.nextLine();
+                    if(!txt.equalsIgnoreCase(words[i])){
+                        lost=true;
+                    }
+                }
+                }
+                if(or==1){
+                     System.out.println("Please enter the TEXT COLORS that you saw on separate lines!");
+                    for(int i=0;i<r;i++){
+                    String coer=sc.nextLine();
+                    if(!coer.equalsIgnoreCase(colors[i])){
+                        lost=true;
+                    }
+                }
+                }
+                if(or==2){
+                     System.out.println("Please enter the BACKROUND COLORS that you saw on separate lines!");
+                    for(int i=0;i<r;i++){
+                        String b=sc.nextLine();
+                        if(!b.equalsIgnoreCase(back[i])){
+                            lost=true;
+                        }
+                    }
+                }
+                if(lost){
+                    System.out.println("You got it wrong! Try again!\nWORDS, COLORS, AND BACKROUNDS ");
+                    printArray(words);
+                 printArray(colors);
+                 printArray(back);
+                    
+                }
+                else{
+                    System.out.println("You got it! On to the next level.");
+                r++;
+                }
+
+            }
             /*
                 Difficulty level 3:
                     This should act the same as difficulty level 2 with the following changes:
@@ -98,7 +234,7 @@ class starter {
 
 
     // This method can be called to return a random color. This syntax is the correct syntax for the Colors class. 
-    public static String getColorWord(){
+    public static String getColor(){
         int rand = (int)(Math.random()*5);
         switch (rand){
             case 0: return "Purple";
