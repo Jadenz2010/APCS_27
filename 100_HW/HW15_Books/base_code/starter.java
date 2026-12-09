@@ -32,7 +32,34 @@ class starter {
 			System.out.println();
 
 			// Your code goes here.
-
+			if(choice.equals("file")){
+				System.out.println(textFile);
+			}
+			if(choice.equals("print")){
+				printsArray(arr);
+			}
+			if(choice.equals("printBack")){
+				printsArrayBack(arr);
+			}
+			if(choice.equals("printNum")){
+				System.out.println("How many words would you like to print?");
+				int o=sc.nextInt();
+				sc.nextLine();
+				printsNumber(arr,o);
+			}
+			if(choice.equals("change")){
+				System.out.println("What would you like to change the file to?");
+				textFile=sc.nextLine();
+				arr=fillArray(textFile);
+			}
+			if(choice.equals("check")){
+				System.out.println("What word/phrase would you like to check?");
+				String d=sc.nextLine();
+				System.out.println(d+ " appears "+checksArray(arr,d)+" number of times in "+textFile);
+			}
+			if(choice.equals("common")){
+				System.out.println("The most common word is '"+mostCommon(arr)+"' "+checksArray(arr,mostCommon(arr))+" number of times in "+textFile);
+			}
 			System.out.println("----------");
 		}
 	}
@@ -42,7 +69,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i=0;i<arr.length;i++){
+			System.out.print(arr[i]+" ");
+		}
 	}
 
 
@@ -50,7 +79,9 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		for(int i=arr.length-1;i>=0;i--){
+			System.out.print(arr[i]+" ");
+		}
 	}
 
 
@@ -60,7 +91,12 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
-
+		if(num>arr.length){
+			return;
+		}
+		for(int i=0;i<num;i++){
+			 System.out.print(arr[i]+" ");
+		}
 	}
 
 
@@ -70,8 +106,13 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+		int p=0;
+		for(int i=0;i<arr.length;i++){
+			if(arr[i].equals(check)){
+				p++;
+			}
+		}
+		return p;
 	}
 
 
@@ -82,8 +123,23 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
+		String s="";
+		int max=0;
+		for(String com: arr){
+					int current=0;
 
-		return "";	// Dummy value, delete when needed.
+			for(int i=0; i<arr.length;i++){
+					if(com.equals(arr[i])){
+						current++;
+						if(current>max){
+							max=current;
+							s=com;
+						}
+					}
+			}
+			
+		}
+		return s;
 	}
 
 
