@@ -29,7 +29,65 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
+        System.out.println("There are "+char8(passwords)+" with a strength of 1.");
+        System.out.println("There are "+sym(passwords)+" with a strength of 2.");
+        System.out.println("There are "+both(passwords)+" with a strength of 3");
+    }
+ //There are 3 strengths to passwords.
+// 1. If a password has 8 or more characters.
+// 2. If a password has any of the following symbols: ! @ # $ % ^ & *
+// 3. If 1 and 2 are both in used.
 
-		
-	}
-}
+// Print out the number of valid passwords for each strength level. 
+
+// Note: The String class has a contains() and length() method. contains(String) method takes in a character set and returns true 
+// or false if it is in the String. length() method returns the length of how many characters are in the String value.        
+	
+         public static int char8(String[] passwords){            
+            int n=0;
+            for(int i=0;i<passwords.length;i++){
+            if(passwords[i].length()>=8){
+                n++;
+                
+            }
+            }
+                        return n;            
+         }
+         public static int sym(String[] passwords){
+            int p=0;
+            for(int i=0;i<passwords.length;i++){
+            if(passwords[i].contains("!") ||
+                passwords[i].contains("@") ||
+                passwords[i].contains("#") ||
+                passwords[i].contains("$") ||
+                passwords[i].contains("%") ||
+                passwords[i].contains("^") ||
+                passwords[i].contains("&") ||
+                passwords[i].contains("*")) {
+                p++;
+            }
+            }
+                return p;
+         }
+         public static int both(String[] passwords){
+            int b=0;
+            for(int i=0;i<passwords.length;i++){
+                if(passwords[i].length()>=8&&
+                     (passwords[i].contains("!") ||
+                     passwords[i].contains("@") ||
+                     passwords[i].contains("#") ||
+                     passwords[i].contains("$") ||
+                     passwords[i].contains("%") ||
+                     passwords[i].contains("^") ||
+                     passwords[i].contains("&") ||
+                     passwords[i].contains("*"))) {
+                       b++;
+                    
+                    }
+                }
+                return b;
+            }
+
+         } 
+
+
